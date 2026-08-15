@@ -1,0 +1,238 @@
+.page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  background: linear-gradient(120deg, rgba(15, 23, 42, 0.96), rgba(3, 7, 18, 0.98));
+  color: #f8fafc;
+}
+
+.sidebar {
+  padding: 1.4rem 1rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(2, 6, 23, 0.65);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+
+.navList {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.navList a {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.8rem 0.9rem;
+  border-radius: 0.9rem;
+  color: #cbd5e1;
+}
+
+.navList a.active,
+.navList a:hover {
+  background: rgba(59, 130, 246, 0.18);
+  color: white;
+}
+
+.sidebarFooter {
+  margin-top: 2rem;
+}
+
+.linkButton {
+  color: #93c5fd;
+}
+
+.main {
+  padding: 1.4rem;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.3rem;
+  text-transform: uppercase;
+  font-size: 0.76rem;
+  letter-spacing: 0.25em;
+  color: #60a5fa;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1.7rem;
+}
+
+.headerButton,
+.panelButton {
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: white;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+}
+
+.welcomeCard,
+.panel,
+.statCard {
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1.15rem;
+  box-shadow: 0 18px 40px rgba(2, 8, 23, 0.28);
+  backdrop-filter: blur(16px);
+}
+
+.welcomeCard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.welcomeCard h2 {
+  margin: 0 0 0.4rem;
+}
+
+.welcomeCard p {
+  margin: 0;
+  color: #cbd5e1;
+}
+
+.statusBadge,
+.alertPill {
+  padding: 0.45rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(34, 197, 94, 0.16);
+  color: #bbf7d0;
+  font-size: 0.9rem;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.statCard {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem;
+}
+
+.statIcon {
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 0.8rem;
+  background: rgba(59, 130, 246, 0.18);
+  color: #93c5fd;
+}
+
+.statCard strong {
+  display: block;
+  font-size: 1.2rem;
+}
+
+.statCard span {
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+.contentGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.panel {
+  padding: 1rem;
+}
+
+.panelHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.8rem;
+}
+
+.actionsList {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.actionsList button {
+  border: 1px solid rgba(59, 130, 246, 0.24);
+  border-radius: 0.9rem;
+  background: rgba(255, 255, 255, 0.04);
+  color: white;
+  padding: 0.8rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.alertList {
+  padding-left: 1.1rem;
+  color: #cbd5e1;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: 0.8rem 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.table th {
+  color: #93c5fd;
+}
+
+@media (max-width: 960px) {
+  .page {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .statsGrid,
+  .contentGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .main {
+    padding: 1rem;
+  }
+
+  .header,
+  .welcomeCard {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.8rem;
+  }
+}

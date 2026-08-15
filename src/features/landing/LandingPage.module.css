@@ -1,0 +1,10 @@
+.page{
+    background:#09090B;
+    min-height:100vh;
+    color:white;
+    overflow-x:hidden;
+}
+
+main{
+    padding-top:78px;
+}
