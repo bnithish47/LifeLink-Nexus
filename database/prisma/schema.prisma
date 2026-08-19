@@ -1,0 +1,163 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  role         String   @default("CITIZEN") // CITIZEN, DISPATCHER, RESPONDER, HOSPITAL_ADMIN, ADMIN
+  phone        String?
+  organization String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  incidentsReported   EmergencyIncident[]  @relation("ReportedIncidents")
+  dispatchAssignments DispatchAssignment[] @relation("AssignedBy")
+  aiReviews           AIRecommendation[]   @relation("Reviewer")
+  auditLogs           AuditLog[]
+
+  @@map("users")
+}
+
+model EmergencyIncident {
+  id                   String   @id @default(uuid())
+  trackingNumber       String   @unique
+  incidentType         String   @default("ROAD_ACCIDENT") // ROAD_ACCIDENT, FIRE_EXPLOSION, MEDICAL_EMERGENCY, HAZMAT_SPILL, STRUCTURAL_COLLAPSE
+  priority             String   @default("ESI_3") // ESI_1, ESI_2, ESI_3, ESI_4, ESI_5
+  severity             String   @default("MEDIUM") // CRITICAL, HIGH, MEDIUM, LOW
+  status               String   @default("REPORTED") // REPORTED, TRIAGED, DISPATCHED, EN_ROUTE, ARRIVED, RESOLVED, CANCELLED
+  reporterId           String?
+  reporter             User?    @relation("ReportedIncidents", fields: [reporterId], references: [id])
+  latitude             Float
+  longitude            Float
+  locationDescription  String
+  chiefComplaint       String
+  casualtyCount        Int      @default(0)
+  unconsciousCount     Int      @default(0)
+  hasFire              Boolean  @default(false)
+  hasHazmat            Boolean  @default(false)
+  hasTrauma            Boolean  @default(false)
+  hasRoadBlockage      Boolean  @default(false)
+  triageScore          Int      @default(0)
+  triageReasoning      String?  // Stored JSON string array
+  recommendedResources String?  // Stored JSON string array
+  assignedResourceId   String?
+  assignedResource     EmergencyResource? @relation("AssignedIncidentResource", fields: [assignedResourceId], references: [id])
+  assignedHospitalId   String?
+  assignedHospital     Hospital? @relation("AssignedIncidentHospital", fields: [assignedHospitalId], references: [id])
+  notes                String?
+  reportedTimestamp    DateTime @default(now())
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  dispatchAssignments DispatchAssignment[]
+  aiRecommendations   AIRecommendation[]
+
+  @@index([status, severity])
+  @@map("incidents")
+}
+
+model Hospital {
+  id            String   @id @default(uuid())
+  name          String
+  latitude      Float
+  longitude     Float
+  address       String
+  phone         String
+  totalBeds     Int
+  availableBeds Int
+  icuBeds       Int
+  traumaLevel   Int      @default(1)
+  activeStatus  Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  resources           EmergencyResource[]
+  dispatchAssignments DispatchAssignment[]
+  incidentsAssigned   EmergencyIncident[] @relation("AssignedIncidentHospital")
+
+  @@map("hospitals")
+}
+
+model EmergencyResource {
+  id           String   @id @default(uuid())
+  name         String
+  callSign     String   @unique
+  type         String   @default("AMBULANCE") // HOSPITAL, POLICE, FIRE_STATION, BLOOD_BANK, AMBULANCE
+  status       String   @default("AVAILABLE") // AVAILABLE, DISPATCHED, MAINTENANCE, OFFLINE
+  latitude     Float
+  longitude    Float
+  address      String
+  phone        String?
+  capabilities String?  // Stored JSON string array
+  hospitalId   String?
+  hospital     Hospital? @relation(fields: [hospitalId], references: [id])
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  dispatchAssignments DispatchAssignment[]
+  incidentsAssigned   EmergencyIncident[] @relation("AssignedIncidentResource")
+
+  @@index([status, type])
+  @@map("emergency_resources")
+}
+
+model DispatchAssignment {
+  id           String    @id @default(uuid())
+  incidentId   String
+  incident     EmergencyIncident @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+  resourceId   String
+  resource     EmergencyResource @relation(fields: [resourceId], references: [id])
+  hospitalId   String
+  hospital     Hospital  @relation(fields: [hospitalId], references: [id])
+  assignedById String
+  assignedBy   User      @relation("AssignedBy", fields: [assignedById], references: [id])
+  dispatchedAt DateTime  @default(now())
+  arrivedAt    DateTime?
+  completedAt  DateTime?
+  status       String    @default("ACTIVE") // ACTIVE, COMPLETED, REASSIGNED
+
+  @@map("dispatch_assignments")
+}
+
+model AIRecommendation {
+  id                    String   @id @default(uuid())
+  incidentId            String
+  incident              EmergencyIncident @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+  promptVersion         String
+  recommendedEsiLevel   Int
+  recommendedHospitalId String?
+  confidenceScore       Float
+  riskFactors           String?  // JSON string array
+  reasoningSummary      String
+  humanAction           String   @default("PENDING") // PENDING, ACCEPTED, OVERRIDDEN, REJECTED
+  overrideReason        String?
+  reviewerId            String?
+  reviewer              User?    @relation("Reviewer", fields: [reviewerId], references: [id])
+  createdAt             DateTime @default(now())
+
+  @@map("ai_recommendations")
+}
+
+model AuditLog {
+  id            String   @id @default(uuid())
+  userId        String?
+  user          User?    @relation(fields: [userId], references: [id])
+  action        String
+  entityType    String
+  entityId      String?
+  payloadBefore String?  // JSON string
+  payloadAfter  String?  // JSON string
+  ipAddress     String?
+  createdAt     DateTime @default(now())
+
+  @@index([userId, action])
+  @@map("audit_logs")
+}
