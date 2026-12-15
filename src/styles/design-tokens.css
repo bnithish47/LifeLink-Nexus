@@ -1,0 +1,178 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   LifeLink Nexus — Design Tokens
+   Premium emergency-tech design system
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Color Palette ──────────────────────────────────────────────────── */
+
+  /* Backgrounds */
+  --bg-root: #09090b;
+  --bg-surface: rgba(15, 23, 42, 0.75);
+  --bg-surface-elevated: rgba(15, 23, 42, 0.9);
+  --bg-surface-subtle: rgba(2, 6, 23, 0.5);
+  --bg-sidebar: rgba(2, 6, 23, 0.7);
+  --bg-overlay: rgba(0, 0, 0, 0.5);
+
+  /* Border */
+  --border-default: rgba(255, 255, 255, 0.06);
+  --border-subtle: rgba(255, 255, 255, 0.04);
+  --border-strong: rgba(255, 255, 255, 0.1);
+
+  /* Text */
+  --text-primary: #f1f5f9;
+  --text-secondary: #e2e8f0;
+  --text-tertiary: #94a3b8;
+  --text-muted: #64748b;
+  --text-faint: #475569;
+  --text-ghost: #334155;
+
+  /* Brand — Primary Blue */
+  --blue-50: #eff6ff;
+  --blue-100: #dbeafe;
+  --blue-200: #bfdbfe;
+  --blue-300: #93c5fd;
+  --blue-400: #60a5fa;
+  --blue-500: #3b82f6;
+  --blue-600: #2563eb;
+  --blue-700: #1d4ed8;
+
+  /* Emergency Red */
+  --red-50: #fef2f2;
+  --red-100: #fee2e2;
+  --red-300: #fca5a5;
+  --red-400: #f87171;
+  --red-500: #ef4444;
+  --red-600: #dc2626;
+  --red-700: #b91c1c;
+
+  /* Success Green */
+  --green-300: #86efac;
+  --green-400: #4ade80;
+  --green-500: #22c55e;
+  --green-600: #16a34a;
+
+  /* Warning Amber */
+  --amber-300: #fcd34d;
+  --amber-400: #fbbf24;
+  --amber-500: #f59e0b;
+
+  /* Purple */
+  --purple-300: #c4b5fd;
+  --purple-400: #a78bfa;
+  --purple-500: #8b5cf6;
+
+  /* Cyan */
+  --cyan-400: #22d3ee;
+  --cyan-500: #06b6d4;
+
+  /* Semantic Surface Colors */
+  --surface-blue: rgba(59, 130, 246, 0.08);
+  --surface-blue-border: rgba(59, 130, 246, 0.2);
+  --surface-blue-strong: rgba(59, 130, 246, 0.15);
+  --surface-red: rgba(239, 68, 68, 0.08);
+  --surface-red-border: rgba(239, 68, 68, 0.2);
+  --surface-green: rgba(34, 197, 94, 0.08);
+  --surface-green-border: rgba(34, 197, 94, 0.2);
+  --surface-amber: rgba(234, 179, 8, 0.08);
+  --surface-amber-border: rgba(234, 179, 8, 0.2);
+  --surface-purple: rgba(168, 85, 247, 0.08);
+  --surface-purple-border: rgba(168, 85, 247, 0.2);
+
+  /* ── Typography Scale ─────────────────────────────────────────────── */
+
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+
+  --text-xs: 0.6875rem;   /* 11px */
+  --text-sm: 0.75rem;     /* 12px */
+  --text-base: 0.8125rem; /* 13px */
+  --text-md: 0.875rem;    /* 14px */
+  --text-lg: 1rem;        /* 16px */
+  --text-xl: 1.125rem;    /* 18px */
+  --text-2xl: 1.375rem;   /* 22px */
+  --text-3xl: 1.75rem;    /* 28px */
+  --text-4xl: 2.25rem;    /* 36px */
+  --text-5xl: 3rem;       /* 48px */
+
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+  --weight-black: 900;
+
+  --leading-tight: 1.15;
+  --leading-snug: 1.3;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.65;
+
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.05em;
+  --tracking-wider: 0.1em;
+  --tracking-widest: 0.2em;
+
+  /* ── Spacing Scale ─────────────────────────────────────────────────── */
+
+  --space-0: 0;
+  --space-1: 0.25rem;   /* 4px */
+  --space-1-5: 0.375rem;/* 6px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-2-5: 0.625rem;/* 10px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-3-5: 0.875rem;/* 14px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+
+  /* ── Border Radius ─────────────────────────────────────────────────── */
+
+  --radius-xs: 0.35rem;   /* 5.6px */
+  --radius-sm: 0.5rem;    /* 8px */
+  --radius-md: 0.65rem;   /* 10.4px */
+  --radius-lg: 0.85rem;   /* 13.6px */
+  --radius-xl: 1.1rem;    /* 17.6px */
+  --radius-2xl: 1.35rem;  /* 21.6px */
+  --radius-full: 9999px;
+
+  /* ── Shadows ───────────────────────────────────────────────────────── */
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.15);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 12px 40px rgba(2, 8, 23, 0.3);
+  --shadow-xl: 0 24px 70px rgba(2, 8, 23, 0.4);
+  --shadow-card: 0 8px 30px rgba(2, 8, 23, 0.25);
+  --shadow-elevated: 0 16px 50px rgba(2, 8, 23, 0.35);
+
+  /* ── Transitions ───────────────────────────────────────────────────── */
+
+  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --duration-fast: 120ms;
+  --duration-normal: 200ms;
+  --duration-slow: 300ms;
+  --duration-slower: 500ms;
+
+  /* ── Layout ────────────────────────────────────────────────────────── */
+
+  --sidebar-width: 260px;
+  --header-height: 64px;
+  --content-max-width: 1280px;
+
+  /* ── Z-Index Scale ─────────────────────────────────────────────────── */
+
+  --z-sidebar: 100;
+  --z-header: 200;
+  --z-dropdown: 300;
+  --z-overlay: 900;
+  --z-modal: 1000;
+  --z-tooltip: 1100;
+}

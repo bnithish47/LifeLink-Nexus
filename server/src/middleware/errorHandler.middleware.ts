@@ -1,4 +1,5 @@
 import type { Request, Response, NextFunction } from 'express';
+import { ZodError } from 'zod';
 import { AppError, ValidationError } from '../utils/errors.js';
 import { logger } from '../utils/logger.js';
 
@@ -13,6 +14,21 @@ export function errorHandler(
     stack: err.stack,
     ip: req.ip,
   });
+
+  // Zod validation errors → 400 with clean field-level messages
+  if (err instanceof ZodError) {
+    const formatted = err.issues.map((i) => ({
+      field: i.path.join('.'),
+      message: i.message,
+    }));
+    const firstMessage = formatted.map((f) => `${f.field ? f.field + ': ' : ''}${f.message}`).join('; ');
+    res.status(400).json({
+      status: 'error',
+      message: firstMessage || 'Validation failed.',
+      errors: formatted,
+    });
+    return;
+  }
 
   if (err instanceof ValidationError) {
     res.status(err.statusCode).json({

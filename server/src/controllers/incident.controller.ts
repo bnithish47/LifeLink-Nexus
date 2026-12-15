@@ -42,6 +42,25 @@ export class IncidentController {
     }
   }
 
+  static async listAll(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const { status, incidentType, severity, priority, search } = req.query as Record<string, string | undefined>;
+      const incidents = await IncidentService.listAll({
+        status,
+        incidentType,
+        severity,
+        priority,
+        search,
+      });
+      res.status(200).json({
+        status: 'success',
+        data: { incidents, count: incidents.length },
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+
   static async updateStatus(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
       const userId = req.user?.id;

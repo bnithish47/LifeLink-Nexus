@@ -1,0 +1,263 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Shared App Sidebar — Design Token Migration
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Desktop Sidebar ──────────────────────────────────────────────── */
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  width: var(--sidebar-width);
+  min-width: var(--sidebar-width);
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  padding: var(--space-4) var(--space-3);
+  border-right: 1px solid var(--border-default);
+  background: var(--bg-sidebar);
+  overflow-y: auto;
+  z-index: var(--z-sidebar);
+}
+
+/* ── Brand ────────────────────────────────────────────────────────── */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2-5);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-extrabold);
+  margin-bottom: var(--space-6);
+  color: var(--text-primary);
+  padding: 0 var(--space-2);
+  letter-spacing: var(--tracking-tight);
+}
+
+.brand em {
+  font-style: normal;
+  color: var(--blue-400);
+}
+
+/* ── Navigation ───────────────────────────────────────────────────── */
+
+.navSection {
+  margin-bottom: var(--space-2);
+}
+
+.navSectionLabel {
+  font-size: 10px;
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-widest);
+  color: var(--text-faint);
+  padding: 0 var(--space-2);
+}
+
+.navList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  flex: 1;
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2-5) var(--space-3);
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: var(--text-md);
+  font-weight: var(--weight-medium);
+  transition: all var(--duration-normal) var(--ease-default);
+  position: relative;
+  border: 1px solid transparent;
+}
+
+.navLink:hover {
+  background: var(--surface-blue);
+  color: var(--text-secondary);
+}
+
+.navActive {
+  background: var(--surface-blue-strong) !important;
+  color: var(--blue-300) !important;
+  border: 1px solid var(--surface-blue-border);
+}
+
+.navActive::before {
+  content: '';
+  position: absolute;
+  left: -0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 1.2rem;
+  border-radius: 0 2px 2px 0;
+  background: var(--blue-400);
+}
+
+.navEmergency {
+  color: var(--red-300) !important;
+  background: var(--surface-red);
+  border: 1px solid var(--surface-red-border);
+  font-weight: var(--weight-semibold);
+  margin-top: var(--space-1);
+}
+
+.navEmergency:hover {
+  background: rgba(239, 68, 68, 0.14);
+}
+
+.navEmergency::before {
+  content: '';
+  position: absolute;
+  left: -0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 1.2rem;
+  border-radius: 0 2px 2px 0;
+  background: var(--red-400);
+}
+
+/* ── Footer ───────────────────────────────────────────────────────── */
+
+.sidebarFooter {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-default);
+}
+
+.signOutBtn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-default);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-muted);
+  font-weight: var(--weight-medium);
+}
+
+.signOutBtn:hover {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: var(--surface-red-border);
+  color: var(--red-300);
+}
+
+.linkBtn {
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-md);
+  cursor: pointer;
+  text-align: left;
+  text-decoration: none;
+  display: block;
+  transition: color var(--duration-normal) var(--ease-default);
+}
+
+.linkBtn:hover {
+  color: var(--text-tertiary);
+}
+
+/* ── Mobile Toggle ────────────────────────────────────────────────── */
+
+.mobileToggle {
+  display: none;
+  position: fixed;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: calc(var(--z-sidebar) + 10);
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-default);
+  color: var(--text-secondary);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-lg);
+  transition: all var(--duration-normal) var(--ease-default);
+}
+
+.mobileToggle:hover {
+  background: var(--bg-surface);
+  border-color: var(--border-strong);
+}
+
+/* ── Mobile Overlay ───────────────────────────────────────────────── */
+
+.mobileOverlay {
+  display: none;
+}
+
+/* ── Mobile Sidebar ───────────────────────────────────────────────── */
+
+.sidebarMobile {
+  display: none;
+}
+
+/* ── Responsive ───────────────────────────────────────────────────── */
+
+@media (max-width: 960px) {
+  /* Hide desktop sidebar */
+  .sidebar {
+    display: none;
+  }
+
+  /* Show mobile toggle */
+  .mobileToggle {
+    display: flex;
+  }
+
+  /* Show mobile overlay */
+  .mobileOverlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: var(--bg-overlay);
+    z-index: var(--z-sidebar);
+    animation: fadeIn var(--duration-normal) var(--ease-default);
+  }
+
+  /* Show mobile sidebar */
+  .sidebarMobile {
+    display: flex;
+    flex-direction: column;
+    width: 260px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: var(--space-4) var(--space-3);
+    border-right: 1px solid var(--border-default);
+    background: var(--bg-surface-elevated);
+    overflow-y: auto;
+    z-index: calc(var(--z-sidebar) + 5);
+    box-shadow: var(--shadow-xl);
+    transform: translateX(-100%);
+    transition: transform var(--duration-slow) var(--ease-out);
+  }
+
+  .sidebarMobileOpen {
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .sidebarMobile {
+    width: 100%;
+  }
+}

@@ -1,10 +1,16 @@
-.page{
-    background:#09090B;
-    min-height:100vh;
-    color:white;
-    overflow-x:hidden;
+.page {
+  background: var(--bg-root);
+  min-height: 100vh;
+  color: white;
+  overflow-x: hidden;
 }
 
-main{
-    padding-top:78px;
+main {
+  padding-top: var(--header-height);
+}
+
+@media (max-width: 1024px) {
+  main {
+    padding-top: 70px;
+  }
 }

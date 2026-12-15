@@ -1,18 +1,20 @@
 import { useState, type FormEvent } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuthStore } from '../../store/authStore';
 import { AuthLayout } from './AuthLayout';
 import styles from './AuthLayout.module.css';
 
 export function RegisterPage() {
   const navigate = useNavigate();
+  const location = useLocation();
   const { register, isLoading, error, clearError } = useAuthStore();
+
+  const from = (location.state as { from?: { pathname: string } })?.from?.pathname || '/dashboard';
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [organization, setOrganization] = useState('');
-  const [role, setRole] = useState<'CITIZEN' | 'DISPATCHER' | 'RESPONDER' | 'HOSPITAL_ADMIN'>('CITIZEN');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [validationError, setValidationError] = useState<string | null>(null);
@@ -43,10 +45,9 @@ export function RegisterPage() {
         email: email.trim(),
         phone: phone.trim() || undefined,
         organization: organization.trim() || undefined,
-        role,
         password,
       });
-      navigate('/dashboard');
+      navigate(from, { replace: true });
     } catch {
       // Error handled by store
     }
@@ -92,29 +93,6 @@ export function RegisterPage() {
             disabled={isLoading}
             required
           />
-        </div>
-
-        <div className={styles.field}>
-          <label htmlFor="role">Platform Role *</label>
-          <select
-            id="role"
-            value={role}
-            onChange={(e) => setRole(e.target.value as any)}
-            disabled={isLoading}
-            style={{
-              width: '100%',
-              padding: '0.8rem 0.95rem',
-              borderRadius: '0.9rem',
-              border: '1px solid rgba(148, 163, 184, 0.24)',
-              background: 'rgba(2, 6, 23, 0.65)',
-              color: 'white',
-            }}
-          >
-            <option value="CITIZEN">Citizen / Public Reporter</option>
-            <option value="DISPATCHER">Emergency Dispatcher</option>
-            <option value="RESPONDER">First Responder / Ambulance Crew</option>
-            <option value="HOSPITAL_ADMIN">Hospital Triage Admin</option>
-          </select>
         </div>
 
         <div className={styles.field}>

@@ -13,7 +13,7 @@ const envSchema = z.object({
   PORT: z.string().default('5000').transform((val) => parseInt(val, 10)),
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
   DATABASE_URL: z.string().default('file:../../database/lifelink.db'),
-  JWT_SECRET: z.string().min(16, 'JWT_SECRET must be at least 16 characters long').default('lifelink_nexus_super_secret_jwt_key_production_grade_2026'),
+  JWT_SECRET: z.string().min(16, 'JWT_SECRET must be at least 16 characters long'),
   JWT_EXPIRES_IN: z.string().default('7d'),
   CORS_ORIGIN: z.string().default('http://localhost:3000'),
 });
@@ -26,3 +26,4 @@ if (!parsed.success) {
 }
 
 export const env = parsed.data;
+

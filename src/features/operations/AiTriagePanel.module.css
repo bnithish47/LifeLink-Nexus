@@ -1,0 +1,676 @@
+/* ── Panel ──────────────────────────────────────────────────────────── */
+
+.panel {
+  border-radius: 0.85rem;
+  background: rgba(15,23,42,0.5);
+  border: 1px solid rgba(59,130,246,0.15);
+  overflow: hidden;
+}
+
+/* ── Header ────────────────────────────────────────────────────────── */
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  background: rgba(59,130,246,0.05);
+}
+
+.panelTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #93c5fd;
+}
+
+.headerBadges {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.statusPending {
+  background: rgba(245,158,11,0.12);
+  color: #fbbf24;
+}
+
+.statusAccepted {
+  background: rgba(34,197,94,0.12);
+  color: #4ade80;
+}
+
+.statusOverridden {
+  background: rgba(168,85,247,0.12);
+  color: #c084fc;
+}
+
+.versionBadge {
+  font-size: 0.62rem;
+  color: #475569;
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.05);
+}
+
+/* ── Safety Banner ─────────────────────────────────────────────────── */
+
+.safetyBanner {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 1rem;
+  font-size: 0.68rem;
+  color: #94a3b8;
+  background: rgba(59,130,246,0.05);
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+
+/* ── Success / Error Messages ──────────────────────────────────────── */
+
+.successMsg,
+.errorMsg {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  overflow: hidden;
+}
+
+.successMsg {
+  color: #4ade80;
+  background: rgba(34,197,94,0.08);
+  border-bottom: 1px solid rgba(34,197,94,0.1);
+}
+
+.errorMsg {
+  color: #f87171;
+  background: rgba(239,68,68,0.08);
+  border-bottom: 1px solid rgba(239,68,68,0.1);
+}
+
+/* ── Recommendation Card ───────────────────────────────────────────── */
+
+.recCard {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.recRow {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.recSeverity {
+  padding: 0.3rem 0.8rem;
+  border-radius: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+  border: 1px solid;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.recPriority {
+  display: flex;
+  flex-direction: column;
+}
+
+.recPriorityLabel,
+.recConfidenceLabel {
+  font-size: 0.62rem;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.recPriorityValue {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #e2e8f0;
+}
+
+.recConfidence {
+  display: flex;
+  flex-direction: column;
+  margin-left: auto;
+}
+
+.recConfidenceValue {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #e2e8f0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Confidence Bar ────────────────────────────────────────────────── */
+
+.confidenceTrack {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.06);
+  overflow: hidden;
+}
+
+.confidenceFill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.6s ease-out;
+}
+
+/* ── Recommended Resources ─────────────────────────────────────────── */
+
+.recResources {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.recSectionLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.resourceChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.resourceChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(59,130,246,0.1);
+  border: 1px solid rgba(59,130,246,0.2);
+  color: #93c5fd;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+/* ── Reasoning ─────────────────────────────────────────────────────── */
+
+.recReasoning {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.reasoningText {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: #94a3b8;
+}
+
+/* ── Risk Factors ──────────────────────────────────────────────────── */
+
+.recRiskFactors {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.riskFactorList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.riskFactorItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 0.5rem;
+  background: rgba(239,68,68,0.06);
+  border: 1px solid rgba(239,68,68,0.1);
+  font-size: 0.75rem;
+  color: #fca5a5;
+}
+
+.riskFactorDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ef4444;
+  flex-shrink: 0;
+}
+
+/* ── Contributing Factors ──────────────────────────────────────────── */
+
+.factorsSection {
+  border-top: 1px solid rgba(255,255,255,0.04);
+}
+
+.factorsToggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.6rem 1rem;
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.factorsToggle:hover {
+  background: rgba(255,255,255,0.03);
+}
+
+.factorsList {
+  padding: 0 1rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  overflow: hidden;
+}
+
+.factorItem {
+  padding: 0.5rem 0.6rem;
+  border-radius: 0.5rem;
+  background: rgba(2,6,23,0.4);
+  border: 1px solid rgba(255,255,255,0.03);
+}
+
+.factorHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.2rem;
+}
+
+.factorName {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+.factorWeight {
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.factorDesc {
+  margin: 0;
+  font-size: 0.72rem;
+  color: #64748b;
+  line-height: 1.4;
+}
+
+/* ── Actions ───────────────────────────────────────────────────────── */
+
+.actions {
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.8rem 1rem;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.acceptBtn,
+.overrideBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid;
+  transition: all 0.2s;
+}
+
+.acceptBtn {
+  flex: 1;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  border-color: rgba(34,197,94,0.3);
+  color: white;
+}
+
+.acceptBtn:hover:not(:disabled) {
+  box-shadow: 0 4px 16px rgba(34,197,94,0.3);
+}
+
+.overrideBtn {
+  flex: 1;
+  background: rgba(168,85,247,0.1);
+  border-color: rgba(168,85,247,0.3);
+  color: #c084fc;
+}
+
+.overrideBtn:hover:not(:disabled) {
+  background: rgba(168,85,247,0.2);
+}
+
+.acceptBtn:disabled,
+.overrideBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Accepted / Overridden Banners ─────────────────────────────────── */
+
+.acceptedBanner,
+.overriddenBanner {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.acceptedBanner {
+  color: #4ade80;
+  background: rgba(34,197,94,0.06);
+  border-top: 1px solid rgba(34,197,94,0.1);
+}
+
+.overriddenBanner {
+  color: #c084fc;
+  background: rgba(168,85,247,0.06);
+  border-top: 1px solid rgba(168,85,247,0.1);
+}
+
+/* ── Footer ────────────────────────────────────────────────────────── */
+
+.footerActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 1rem;
+  border-top: 1px solid rgba(255,255,255,0.04);
+}
+
+.regenerateBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 0.4rem;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+  color: #64748b;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.regenerateBtn:hover:not(:disabled) {
+  background: rgba(255,255,255,0.08);
+  color: #94a3b8;
+}
+
+.regenerateBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.timestamp {
+  font-size: 0.65rem;
+  color: #475569;
+}
+
+/* ── Loading / Error / Empty States ────────────────────────────────── */
+
+.loadingState,
+.errorState,
+.emptyState {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 2rem;
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+.errorState {
+  color: #f87171;
+}
+
+.retryBtn {
+  padding: 0.3rem 0.7rem;
+  border-radius: 0.4rem;
+  background: rgba(239,68,68,0.1);
+  border: 1px solid rgba(239,68,68,0.2);
+  color: #f87171;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.loadingBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(245,158,11,0.12);
+  color: #fbbf24;
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+/* ── Spinner ───────────────────────────────────────────────────────── */
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+.spinnerSmall {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ── Modal ─────────────────────────────────────────────────────────── */
+
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+}
+
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #0f172a;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 1rem;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+  z-index: 1001;
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.2rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.modalHeader h3 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+
+.modalClose {
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+}
+
+.modalClose:hover {
+  background: rgba(255,255,255,0.1);
+  color: white;
+}
+
+.modalBody {
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.modalDisclaimer {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.7rem;
+  border-radius: 0.6rem;
+  background: rgba(245,158,11,0.08);
+  border: 1px solid rgba(245,158,11,0.2);
+  font-size: 0.75rem;
+  color: #fbbf24;
+  line-height: 1.5;
+}
+
+.modalField {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.modalField label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.modalField select,
+.modalField textarea {
+  padding: 0.5rem 0.7rem;
+  border-radius: 0.5rem;
+  background: rgba(2,6,23,0.6);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: #e2e8f0;
+  font-size: 0.82rem;
+  outline: none;
+  font-family: inherit;
+}
+
+.modalField select:focus,
+.modalField textarea:focus {
+  border-color: rgba(59,130,246,0.4);
+}
+
+.modalField textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+
+.required {
+  color: #ef4444;
+}
+
+.fieldError {
+  font-size: 0.7rem;
+  color: #ef4444;
+}
+
+.modalFooter {
+  display: flex;
+  gap: 0.6rem;
+  padding: 1rem 1.2rem;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.modalCancelBtn,
+.modalConfirmBtn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid;
+  transition: all 0.2s;
+}
+
+.modalCancelBtn {
+  background: rgba(255,255,255,0.05);
+  border-color: rgba(255,255,255,0.1);
+  color: #94a3b8;
+}
+
+.modalCancelBtn:hover:not(:disabled) {
+  background: rgba(255,255,255,0.08);
+}
+
+.modalConfirmBtn {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  border-color: rgba(239,68,68,0.3);
+  color: white;
+}
+
+.modalConfirmBtn:hover:not(:disabled) {
+  box-shadow: 0 4px 16px rgba(239,68,68,0.3);
+}
+
+.modalConfirmBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

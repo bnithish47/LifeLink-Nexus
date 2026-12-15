@@ -1,0 +1,740 @@
+/* ── Page Layout — Uses AppShell ──────────────────────────────── */
+
+.mainContent {
+  padding: var(--space-5) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-height: 100vh;
+}
+
+
+
+/* ── Header ────────────────────────────────────────────────────────── */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.eyebrow {
+  margin: 0 0 0.25rem;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-widest);
+  color: var(--blue-500);
+}
+
+.headerTitle {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2-5);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-extrabold);
+  color: var(--text-primary);
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.clockBox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1-5) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-default);
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+}
+
+.clockTime {
+  font-weight: 700;
+  color: #e2e8f0;
+  font-variant-numeric: tabular-nums;
+}
+
+.userBox {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 0.6rem;
+  background: rgba(2,6,23,0.5);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.userAvatar {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3b82f6, #60a5fa);
+  color: white;
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+.userInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.userName {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+.userRole {
+  font-size: 0.68rem;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ── Filter Bar ────────────────────────────────────────────────────── */
+
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2-5);
+  margin-bottom: var(--space-5);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+}
+
+.filterGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.filterLabel {
+  font-size: 10px;
+  font-weight: var(--weight-semibold);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+}
+
+.filterInput,
+.filterSelect {
+  padding: var(--space-1-5) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-default);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  outline: none;
+  transition: border-color var(--duration-normal) var(--ease-default);
+  min-width: 120px;
+}
+
+.filterInput:focus,
+.filterSelect:focus {
+  border-color: rgba(59,130,246,0.4);
+}
+
+.filterSelect option {
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+.clearFiltersBtn {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: 0.5rem;
+  background: rgba(239,68,68,0.1);
+  border: 1px solid rgba(239,68,68,0.2);
+  color: #f87171;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  align-self: flex-end;
+}
+
+.clearFiltersBtn:hover {
+  background: rgba(239,68,68,0.2);
+}
+
+/* ── KPI Grid ──────────────────────────────────────────────────────── */
+
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.kpiCard {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  transition: border-color var(--duration-normal) var(--ease-default);
+}
+
+.kpiCard:hover {
+  border-color: rgba(255,255,255,0.12);
+}
+
+.kpiIcon {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 0.7rem;
+  flex-shrink: 0;
+}
+
+.kpiContent {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.kpiValue {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-extrabold);
+  color: var(--text-primary);
+  line-height: var(--leading-tight);
+  font-variant-numeric: tabular-nums;
+}
+
+.kpiLabel {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.kpiSub {
+  font-size: 0.72rem;
+  font-weight: 600;
+  margin-top: 0.15rem;
+}
+
+/* ── Charts Grid ───────────────────────────────────────────────────── */
+
+.chartsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.panel {
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.panelHeader h3 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+.panelTag {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(59,130,246,0.1);
+  color: #60a5fa;
+}
+
+.panelFull {
+  grid-column: 1 / -1;
+}
+
+/* ── Bar Chart ─────────────────────────────────────────────────────── */
+
+.barChart {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.barRow {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.barLabel {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  min-width: 80px;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.barTrack {
+  flex: 1;
+  height: 1.2rem;
+  border-radius: 0.4rem;
+  background: rgba(2,6,23,0.5);
+  overflow: hidden;
+  position: relative;
+}
+
+.barFill {
+  height: 100%;
+  border-radius: 0.4rem;
+  transition: width 0.6s ease-out;
+  min-width: 2px;
+}
+
+.barCount {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #cbd5e1;
+  min-width: 30px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Donut Chart (CSS only) ────────────────────────────────────────── */
+
+.donutContainer {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.donut {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.donutCenter {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.donutCenterValue {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #f1f5f9;
+  line-height: 1;
+}
+
+.donutCenterLabel {
+  font-size: 0.62rem;
+  color: #64748b;
+}
+
+.donutLegend {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+.legendDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.legendCount {
+  margin-left: auto;
+  font-weight: 700;
+  color: #cbd5e1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Timeline Chart ────────────────────────────────────────────────── */
+
+.timelineChart {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 120px;
+  padding-top: 0.5rem;
+}
+
+.timelineBar {
+  flex: 1;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(180deg, #3b82f6, #2563eb);
+  min-height: 2px;
+  transition: height 0.4s ease-out;
+  position: relative;
+  cursor: default;
+}
+
+.timelineBar:hover {
+  opacity: 0.8;
+}
+
+.timelineBarLabel {
+  position: absolute;
+  bottom: -1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.6rem;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+.timelineBarValue {
+  position: absolute;
+  top: -1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+/* ── Performance Card ──────────────────────────────────────────────── */
+
+.perfGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.perfCard {
+  padding: 0.8rem;
+  border-radius: 0.7rem;
+  background: rgba(2,6,23,0.4);
+  border: 1px solid rgba(255,255,255,0.04);
+  text-align: center;
+}
+
+.perfValue {
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.perfLabel {
+  font-size: 0.68rem;
+  color: #64748b;
+  margin-top: 0.15rem;
+}
+
+.perfBar {
+  display: flex;
+  gap: 0.3rem;
+  height: 1.5rem;
+  border-radius: 0.4rem;
+  overflow: hidden;
+}
+
+.perfBarSegment {
+  height: 100%;
+  border-radius: 0.3rem;
+  transition: width 0.5s ease-out;
+}
+
+/* ── Location Hotspots ─────────────────────────────────────────────── */
+
+.hotspotList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.hotspotItem {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.6rem;
+  background: rgba(2,6,23,0.3);
+  border: 1px solid rgba(255,255,255,0.03);
+}
+
+.hotspotRank {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #475569;
+  min-width: 1.2rem;
+  text-align: center;
+}
+
+.hotspotInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.hotspotName {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hotspotMeta {
+  font-size: 0.68rem;
+  color: #64748b;
+}
+
+.hotspotCount {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #f1f5f9;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Resource Bar ──────────────────────────────────────────────────── */
+
+.resBar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.resRow {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.resTypeLabel {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  min-width: 70px;
+  text-align: right;
+}
+
+.resStack {
+  flex: 1;
+  display: flex;
+  height: 1.4rem;
+  border-radius: 0.4rem;
+  overflow: hidden;
+}
+
+.resAvail {
+  background: #22c55e;
+  transition: width 0.4s ease-out;
+}
+
+.resBusy {
+  background: #f59e0b;
+  transition: width 0.4s ease-out;
+}
+
+.resMaint {
+  background: #64748b;
+  transition: width 0.4s ease-out;
+}
+
+.resCounts {
+  display: flex;
+  gap: 0.4rem;
+  min-width: 50px;
+}
+
+.resCount {
+  font-size: 0.7rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Recent Incidents Table ────────────────────────────────────────── */
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th {
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 0.6rem 0.8rem;
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+  white-space: nowrap;
+}
+
+.table tr {
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.table tbody tr:hover {
+  background: rgba(59,130,246,0.06);
+}
+
+/* ── Badges ────────────────────────────────────────────────────────── */
+
+.sevBadge {
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.sevCRITICAL { background: rgba(239,68,68,0.15); color: #f87171; }
+.sevHIGH { background: rgba(245,158,11,0.15); color: #fbbf24; }
+.sevMEDIUM { background: rgba(59,130,246,0.15); color: #93c5fd; }
+.sevLOW { background: rgba(34,197,94,0.15); color: #4ade80; }
+
+.statusBadge {
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.stsREPORTED { background: rgba(59,130,246,0.15); color: #93c5fd; }
+.stsTRIAGED { background: rgba(245,158,11,0.15); color: #fbbf24; }
+.stsDISPATCHED { background: rgba(168,85,247,0.15); color: #c084fc; }
+.stsEN_ROUTE { background: rgba(6,182,212,0.15); color: #22d3ee; }
+.stsARRIVED { background: rgba(34,197,94,0.15); color: #4ade80; }
+.stsRESOLVED { background: rgba(34,197,94,0.15); color: #4ade80; }
+.stsCANCELLED { background: rgba(239,68,68,0.15); color: #f87171; }
+
+/* ── States ────────────────────────────────────────────────────────── */
+
+.loadingState,
+.errorState,
+.emptyState {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 3rem;
+  font-size: 0.9rem;
+  color: #64748b;
+  border-radius: 0.85rem;
+  background: rgba(15,23,42,0.5);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.errorState {
+  color: #f87171;
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ── Responsive ────────────────────────────────────────────────────── */
+
+@media (max-width: 1400px) {
+  .kpiGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 1200px) {
+  .kpiGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .page {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    position: fixed;
+    left: -240px;
+    top: 0;
+    width: 240px;
+    z-index: 100;
+    transition: left 0.3s;
+  }
+  .chartsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .main {
+    padding: 1rem;
+  }
+  .kpiGrid {
+    grid-template-columns: 1fr;
+  }
+  .filterBar {
+    flex-direction: column;
+  }
+  .header {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  .headerRight {
+    flex-wrap: wrap;
+  }
+}

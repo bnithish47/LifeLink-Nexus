@@ -1,0 +1,202 @@
+/* ── Emergency CTA ─────────────────────────────────────────────────── */
+
+.cta {
+  padding: 5rem 70px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.ctaInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 3rem;
+  border-radius: 1.4rem;
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.12), rgba(15, 23, 42, 0.9));
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  box-shadow: 0 24px 60px rgba(2, 8, 23, 0.4);
+}
+
+.ctaContent {
+  flex: 1;
+}
+
+.ctaTitle {
+  margin: 0 0 0.6rem;
+  font-size: 2rem;
+  font-weight: 800;
+  color: #f8fafc;
+}
+
+.ctaDesc {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #94a3b8;
+  max-width: 500px;
+}
+
+.ctaBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem 2rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.25s;
+  box-shadow: 0 4px 24px rgba(239, 68, 68, 0.35);
+}
+
+.ctaBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 36px rgba(239, 68, 68, 0.5);
+}
+
+/* ── Footer ─────────────────────────────────────────────────────────── */
+
+.footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 4rem 70px 2rem;
+}
+
+.footerInner {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.footerTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+
+.footerBrand {
+  max-width: 340px;
+}
+
+.brandLogo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #f1f5f9;
+  margin-bottom: 1rem;
+}
+
+.brandLogo em {
+  font-style: normal;
+  color: #3b82f6;
+}
+
+.brandDesc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: #64748b;
+}
+
+.footerLinks {
+  display: flex;
+  gap: 4rem;
+}
+
+.linkGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.linkGroup h4 {
+  margin: 0 0 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.linkGroup a {
+  font-size: 0.9rem;
+  color: #64748b;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.linkGroup a:hover {
+  color: #93c5fd;
+}
+
+.footerBottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.copyright {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #475569;
+}
+
+.tech {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #334155;
+}
+
+/* ── Responsive ────────────────────────────────────────────────────── */
+
+@media (max-width: 1024px) {
+  .ctaInner {
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+  }
+
+  .ctaDesc {
+    max-width: 100%;
+  }
+
+  .footerTop {
+    flex-direction: column;
+  }
+
+  .footerBrand {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .cta {
+    padding: 3rem 20px;
+  }
+
+  .ctaTitle {
+    font-size: 1.5rem;
+  }
+
+  .footer {
+    padding: 3rem 20px 1.5rem;
+  }
+
+  .footerLinks {
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .footerBottom {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+}

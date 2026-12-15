@@ -22,6 +22,7 @@ model User {
   dispatchAssignments DispatchAssignment[] @relation("AssignedBy")
   aiReviews           AIRecommendation[]   @relation("Reviewer")
   auditLogs           AuditLog[]
+  notifications       Notification[]       @relation("NotificationRecipient")
 
   @@map("users")
 }
@@ -37,6 +38,7 @@ model EmergencyIncident {
   reporter             User?    @relation("ReportedIncidents", fields: [reporterId], references: [id])
   latitude             Float
   longitude            Float
+  locationSource       String   @default("manual") // GPS, manual, demo
   locationDescription  String
   chiefComplaint       String
   casualtyCount        Int      @default(0)
@@ -52,6 +54,8 @@ model EmergencyIncident {
   assignedResource     EmergencyResource? @relation("AssignedIncidentResource", fields: [assignedResourceId], references: [id])
   assignedHospitalId   String?
   assignedHospital     Hospital? @relation("AssignedIncidentHospital", fields: [assignedHospitalId], references: [id])
+  requiredResources    String?  // JSON: array of resource types needed for this incident
+  responseState        String?  // JSON: { resourceType: { currentStatus, history[] } }
   notes                String?
   reportedTimestamp    DateTime @default(now())
   createdAt            DateTime @default(now())
@@ -59,6 +63,7 @@ model EmergencyIncident {
 
   dispatchAssignments DispatchAssignment[]
   aiRecommendations   AIRecommendation[]
+  responseEvents      ResponseEvent[]
 
   @@index([status, severity])
   @@map("incidents")
@@ -124,6 +129,18 @@ model DispatchAssignment {
   completedAt  DateTime?
   status       String    @default("ACTIVE") // ACTIVE, COMPLETED, REASSIGNED
 
+  // Movement simulation fields (for live response tracking)
+  originLat      Float?    // Resource starting latitude
+  originLng      Float?    // Resource starting longitude
+  destLat        Float?    // Destination latitude (incident or hospital)
+  destLng        Float?    // Destination longitude (incident or hospital)
+  currentLat     Float?    // Current simulated latitude
+  currentLng     Float?    // Current simulated longitude
+  movementPhase  String?   // TO_INCIDENT, TO_HOSPITAL, IDLE
+  movementSpeed  Float?    // Simulated speed in km/h
+  progress       Float?    // 0.0 to 1.0 progress along route
+  lastMovementAt DateTime? // Timestamp of last position update
+
   @@map("dispatch_assignments")
 }
 
@@ -160,4 +177,40 @@ model AuditLog {
 
   @@index([userId, action])
   @@map("audit_logs")
+}
+
+model Notification {
+  id            String   @id @default(uuid())
+  recipientId   String
+  recipient     User     @relation("NotificationRecipient", fields: [recipientId], references: [id], onDelete: Cascade)
+  type          String   // CRITICAL_INCIDENT, TRIAGE_RECOMMENDED, TRIAGE_ACCEPTED, TRIAGE_OVERRIDDEN, RESOURCE_DISPATCHED, STATUS_CHANGED, INCIDENT_ESCALATED, INCIDENT_RESOLVED, SYSTEM
+  severity      String   @default("INFO") // CRITICAL, HIGH, MEDIUM, INFO
+  title         String
+  message       String
+  incidentId    String?
+  trackingNumber String?
+  metadata      String?  // JSON string for extra data
+  isRead        Boolean  @default(false)
+  readAt        DateTime?
+  createdAt     DateTime @default(now())
+
+  @@index([recipientId, isRead])
+  @@index([recipientId, createdAt])
+  @@map("notifications")
+}
+
+model ResponseEvent {
+  id            String   @id @default(uuid())
+  incidentId    String
+  incident      EmergencyIncident @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+  resourceType  String   // AMBULANCE, HOSPITAL, POLICE, FIRE_STATION, BLOOD_BANK, SYSTEM
+  resourceName  String?
+  action        String   // The action/event label
+  fromStatus    String?
+  toStatus      String
+  description   String?
+  timestamp     DateTime @default(now())
+
+  @@index([incidentId, timestamp])
+  @@map("response_events")
 }

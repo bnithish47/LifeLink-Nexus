@@ -2,6 +2,8 @@ import { z } from 'zod';
 import { prisma } from '../repositories/prisma.client.js';
 import { BadRequestError, NotFoundError } from '../utils/errors.js';
 import { AuditService } from './audit.service.js';
+import { NotificationTrigger } from './notification.service.js';
+import { syncResourceStatusFromAssignments } from './resource.service.js';
 
 // ── Incident Triage Scoring ────────────────────────────────────────────────
 
@@ -125,6 +127,7 @@ export const CreateIncidentSchema = z.object({
   ]),
   latitude: z.number().min(-90).max(90),
   longitude: z.number().min(-180).max(180),
+  locationSource: z.enum(['GPS', 'manual', 'demo']).default('manual'),
   locationDescription: z.string().min(3).max(500),
   chiefComplaint: z.string().min(3).max(1000),
   casualtyCount: z.number().int().min(0).default(0),
@@ -146,6 +149,75 @@ export type UpdateStatusDTO = z.infer<typeof UpdateStatusSchema>;
 // ── Service ────────────────────────────────────────────────────────────────
 
 export class IncidentService {
+  // ── Resource Auto-Release ──────────────────────────────────────────
+  static async releaseResources(incidentId: string, userId?: string, ipAddress?: string) {
+    const activeAssignments = await prisma.dispatchAssignment.findMany({
+      where: {
+        incidentId,
+        status: 'ACTIVE',
+      },
+      include: {
+        resource: { select: { id: true, name: true, callSign: true, status: true } },
+        incident: { select: { id: true, trackingNumber: true } },
+      },
+    });
+
+    if (activeAssignments.length === 0) return;
+
+    const resourceIds = activeAssignments.map((a) => a.resourceId);
+
+    // Complete all dispatch assignments and clear movement fields
+    await prisma.$transaction([
+      // Mark all assignments as COMPLETED and stop all movement
+      prisma.dispatchAssignment.updateMany({
+        where: {
+          incidentId,
+          status: 'ACTIVE',
+        },
+        data: {
+          status: 'COMPLETED',
+          completedAt: new Date(),
+          movementPhase: 'IDLE',
+        },
+      }),
+    ]);
+
+    // Release resources — syncResourceStatusFromAssignments checks for other active
+    // assignments and only sets AVAILABLE if no other active dispatch exists.
+    for (const resourceId of resourceIds) {
+      try {
+        await syncResourceStatusFromAssignments(resourceId);
+      } catch {
+        // Release failure is non-fatal
+      }
+    }
+
+    // Audit log for resource release
+    await AuditService.log({
+      userId,
+      action: 'RESOURCES_RELEASED',
+      entityType: 'DispatchAssignment',
+      entityId: incidentId,
+      payloadAfter: {
+        releasedResources: activeAssignments.map((a) => ({
+          resourceId: a.resourceId,
+          resourceName: a.resource.name,
+          callSign: a.resource.callSign,
+        })),
+        reason: 'Incident resolved/cancelled',
+      },
+      ipAddress,
+    });
+
+    // Notify about resource release
+    await NotificationTrigger.onResourcesReleased({
+      incidentId,
+      trackingNumber: activeAssignments[0]?.incident?.trackingNumber || incidentId,
+      resourceNames: activeAssignments.map((a) => a.resource.name),
+      count: activeAssignments.length,
+    });
+  }
+
   static async create(dto: CreateIncidentDTO, reporterId?: string, ipAddress?: string) {
     const validated = CreateIncidentSchema.parse(dto);
 
@@ -177,6 +249,7 @@ export class IncidentService {
         incidentType: validated.incidentType,
         latitude: validated.latitude,
         longitude: validated.longitude,
+        locationSource: validated.locationSource,
         locationDescription: validated.locationDescription,
         chiefComplaint: validated.chiefComplaint,
         casualtyCount: validated.casualtyCount,
@@ -212,6 +285,17 @@ export class IncidentService {
       ipAddress,
     });
 
+    // Trigger notification for new incident
+    await NotificationTrigger.onIncidentCreated({
+      id: incident.id,
+      trackingNumber: incident.trackingNumber,
+      severity: triage.severity,
+      priority: triage.priority,
+      incidentType: incident.incidentType,
+      locationDescription: incident.locationDescription,
+      triageScore: triage.triageScore,
+    });
+
     return { incident, triage };
   }
 
@@ -244,6 +328,44 @@ export class IncidentService {
           notIn: ['RESOLVED', 'CANCELLED'],
         },
       },
+      orderBy: [
+        { severity: 'desc' },
+        { reportedTimestamp: 'desc' },
+      ],
+      include: {
+        assignedResource: true,
+        assignedHospital: true,
+      },
+    });
+  }
+
+  static async listAll(filters?: {
+    status?: string;
+    incidentType?: string;
+    severity?: string;
+    priority?: string;
+    search?: string;
+  }) {
+    const where: Record<string, unknown> = {};
+
+    if (filters?.status) {
+      where.status = filters.status;
+    }
+    if (filters?.incidentType) {
+      where.incidentType = filters.incidentType;
+    }
+    if (filters?.severity) {
+      where.severity = filters.severity;
+    }
+    if (filters?.priority) {
+      where.priority = filters.priority;
+    }
+    if (filters?.search) {
+      where.trackingNumber = { contains: filters.search };
+    }
+
+    return prisma.emergencyIncident.findMany({
+      where,
       orderBy: [
         { severity: 'desc' },
         { reportedTimestamp: 'desc' },
@@ -305,6 +427,33 @@ export class IncidentService {
       payloadAfter: { status: targetStatus },
       ipAddress,
     });
+
+    // Trigger status-change notification
+    const statusUser = userId
+      ? await prisma.user.findUnique({ where: { id: userId }, select: { name: true } })
+      : null;
+    await NotificationTrigger.onStatusChanged({
+      incidentId: id,
+      trackingNumber: incident.trackingNumber,
+      fromStatus: incident.status,
+      toStatus: targetStatus,
+      severity: incident.severity,
+      operatorName: statusUser?.name || 'System',
+    });
+
+    // Trigger resolved notification if applicable
+    if (targetStatus === 'RESOLVED') {
+      await NotificationTrigger.onIncidentResolved({
+        incidentId: id,
+        trackingNumber: incident.trackingNumber,
+        operatorName: statusUser?.name || 'System',
+      });
+    }
+
+    // ── Resource Auto-Release on RESOLVED / CANCELLED ────────────────
+    if (targetStatus === 'RESOLVED' || targetStatus === 'CANCELLED') {
+      await IncidentService.releaseResources(id, userId, ipAddress);
+    }
 
     return updated;
   }
